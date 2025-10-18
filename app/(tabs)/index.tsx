@@ -1,98 +1,182 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import {Image} from 'expo-image';
+import React, { useRef, useEffect } from 'react';
+import { 
+  View, 
+  Text, 
+  StyleSheet, 
+  Dimensions, 
+  StatusBar, 
+  TouchableOpacity, 
+  ImageBackground,
+  Animated,
+} from 'react-native';
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+const { width } = Dimensions.get('window');
+
+const data = [
+  { image: require('@/assets/images/onboarding1.png'),
+    desc: "Welcome to Breet!!",
+    text: "Your journey to seamless crypto trading begins here."
+  },
+  { image: require('@/assets/images/onboarding2.png'),
+    desc: "Sell & Swap your Crypto",
+    text: "Seamless transactions, settlement in minutes, top-notch security, and enticing rates-it's your crypto, your way."
+  },
+  { image: require('@/assets/images/onboarding3.png'),
+    desc: "Stay ahead with real-time Crypto prices",
+    text: "Never miss a profit mark again! Seize the opportunities in crypto rate fluctuations and maximise your earning with Breet."
+  },
+  { image: require('@/assets/images/onboarding4.png'),
+    desc: "Accept crypto payments with ease",
+    text: "Receive payments in crypto with our advanced invoicing system, ensuring instant conversion to Naira or Cedis."
+  },
+  { image: require('@/assets/images/onboarding5.png'),
+    desc: "Automatic payment settlements",
+    text: "Experience hassle-free transactions with Breet's automated payouts. Your funds are settled into your preferred bank in minutes."
+  },
+];
 
 export default function HomeScreen() {
-  return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+  const scrollX = useRef(new Animated.Value(0)).current;
+  const scrollViewRef = useRef(null);
+  const currentIndexRef = useRef(0);
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+  useEffect(() => {
+    const interval = setInterval(() => {
+      let nextIndex = currentIndexRef.current + 1;
+      if (nextIndex >= data.length) nextIndex = 0;
+      currentIndexRef.current = nextIndex;
+
+      if (scrollViewRef.current) {
+        scrollViewRef.current.scrollTo({ x: nextIndex * width, animated: true });
+      }
+      Animated.timing(scrollX, {
+        toValue: nextIndex * width,
+        duration: 500,
+        useNativeDriver: false,
+      }).start();
+    }, 4500);
+
+    return () => clearInterval(interval);
+  }, []);
+
+  return (
+    <ImageBackground
+      source={require('@/assets/images/onboardingBg.png')}
+      style={styles.background}
+    >
+      <StatusBar barStyle="light-content" backgroundColor="transparent" translucent />
+      
+      <View style={styles.container}>
+        <Animated.ScrollView
+          ref={scrollViewRef}
+          horizontal
+          pagingEnabled
+          showsHorizontalScrollIndicator={false}
+          scrollEventThrottle={16}
+          onScroll={Animated.event(
+            [{ nativeEvent: { contentOffset: { x: scrollX } } }],
+            { useNativeDriver: false }
+          )}
+          style={styles.carousel}
+        >
+          {data.map((item, index) => (
+            <View style={styles.imageWrapper} key={index}>
+              <Image
+                source={item.image}
+                style={styles.topImage}
+                contentFit="contain"
+              />
+              <View style={styles.textContainer}>
+                <Text style={styles.descText}>
+                {item.desc}
+              </Text>
+              <Text style={styles.newText}>
+                {item.text}
+              </Text>
+              </View>
+            </View>
+          ))}
+        </Animated.ScrollView>
+      </View>
+
+      <TouchableOpacity style={styles.startButton}>
+        <Text style={styles.startText}>Get Started</Text>
+      </TouchableOpacity>
+
+      <TouchableOpacity>
+        <Text style={styles.loginText}>
+          I already have an account <Text style={styles.arrow}>››</Text>
+        </Text>
+      </TouchableOpacity>
+    </ImageBackground>
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
+  background: {
+    flex: 1,
+  },
+  container: {
+    flex: 1,
+    paddingTop: StatusBar.currentHeight || 40,
+  },
+  carousel: {
+    flexGrow: 0, 
+  },
+  imageWrapper: {
+    width: width,
     alignItems: 'center',
-    gap: 8,
+    justifyContent: 'center',
+    paddingHorizontal: 20,
+    marginTop: 50,
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+  topImage: {
+    width: '100%',
+    height: 400, 
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+  textContainer: {
+    alignItems: 'center',
+    marginBottom: 40,
+    marginTop: 30,
+    paddingHorizontal: 10,
+  },
+  descText: {
+    fontSize: 26,
+    fontWeight: '800',
+    color: '#0A1F44',
+    textAlign: "center"
+  },
+  newText: {
+    textAlign: 'center',
+    color: '#6C757D',
+    fontSize: 15,
+    marginTop: 10,
+    lineHeight: 24,
+  },
+  startButton: {
+    backgroundColor: '#052B4F',
+    paddingVertical: 15,
+    paddingHorizontal: 90,
+    borderRadius: 40,
+    marginTop: 40,
+    marginHorizontal: 20,
+  },
+  startText: {
+    color: '#fff',
+    fontWeight: '600',
+    fontSize: 16,
+    textAlign: 'center',
+  },
+  loginText: {
+    color: '#0A1F44',
+    marginTop: 20,
+    fontWeight: '500',
+    textAlign: 'center',
+    paddingBottom: 30,
+    marginBottom: 20,
+  },
+  arrow: {
+    fontSize: 18,
   },
 });

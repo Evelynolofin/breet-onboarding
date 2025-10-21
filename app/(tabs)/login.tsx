@@ -10,15 +10,18 @@ export default function LoginScreen() {
   const router = useRouter();
 
   return (
-    <View style={styles.container}>
-        <View>
+    <>
+        <View style={styles.content}>
             <TouchableOpacity style={styles.backButton}
             onPress={() => router.navigate('/(tabs)')}>
                 <Ionicons name='chevron-back' size={24} color={"black"}/>
             </TouchableOpacity>
-        <Text>Login</Text>
+          <Text style={styles.title}>Login</Text>
+            <TouchableOpacity>
+              <Ionicons name='headset' size={24} color={"black"}/>
+            </TouchableOpacity>
         </View>
-
+    <View style={styles.container}>
         <View style={styles.headerText}>
             <Text style={styles.welcome}>Welcome back ✌🏽</Text>
             <Text style={styles.subText}>Fill out your information to get started</Text>
@@ -46,74 +49,21 @@ export default function LoginScreen() {
             <Text style={styles.forgotText}>Forgot password?</Text>
         </TouchableOpacity>
 
-        <TouchableOpacity style={styles.loginButton}>
+      <View style={styles.content2}>
+          <TouchableOpacity style={styles.loginButton}>
             <Text style={styles.loginText}>Log In</Text>
         </TouchableOpacity>
 
 
-      <View style={styles.footer}>
-        <Text style={styles.footerText}>You don't have an account? </Text>
-            <TouchableOpacity>
-            <Text style={styles.createAccount}>Create Account</Text>
-            </TouchableOpacity>
-       </View>
+        <View style={styles.footer}>
+          <Text style={styles.footerText}>You don't have an account? </Text>
+              <TouchableOpacity>
+              <Text style={styles.createAccount}>Create Account</Text>
+              </TouchableOpacity>
+        </View>
+      </View>
     </View>
-    // <SafeAreaView style={styles.container}>
-    //   {/* Back Arrow */}
-    //   <TouchableOpacity style={styles.backButton}
-    //   onPress={() => router.navigate('/(tabs)')}
-    //   >
-    //     <Ionicons name="chevron-back" size={24} color="black" />
-    //   </TouchableOpacity>
-
-    //   {/* Header */}
-    //   <Text style={styles.title}>Login</Text>
-
-    //   {/* Welcome Text */}
-    //   <View style={styles.headerText}>
-    //     <Text style={styles.welcome}>Welcome back ✌🏽</Text>
-    //     <Text style={styles.subText}>Fill out your information to get started</Text>
-    //   </View>
-
-    //   {/* Email Input */}
-    //   <TextInput
-    //     style={styles.input}
-    //     placeholder="Email"
-    //     placeholderTextColor="#9ca3af"
-    //     keyboardType="email-address"
-    //   />
-
-    //   {/* Password Input */}
-    //   <View style={styles.passwordContainer}>
-    //     <TextInput
-    //       style={[styles.input, { flex: 1, borderWidth: 0 }]}
-    //       placeholder="Password"
-    //       placeholderTextColor="#9ca3af"
-    //       secureTextEntry={!passwordVisible}
-    //     />
-    //     <TouchableOpacity onPress={() => setPasswordVisible(!passwordVisible)}>
-    //       <Ionicons name={passwordVisible ? "eye-off-outline" : "eye-outline"} size={22} color="#9ca3af" />
-    //     </TouchableOpacity>
-    //   </View>
-
-    //   {/* Forgot Password */}
-    //   <TouchableOpacity style={styles.forgotPassword}>
-    //     <Text style={styles.forgotText}>Forgot password?</Text>
-    //   </TouchableOpacity>
-
-    //   {/* Login Button */}
-    //   <TouchableOpacity style={styles.loginButton}>
-    //     <Text style={styles.loginText}>Log In</Text>
-    //   </TouchableOpacity>
-
-    //   {/* Footer */}
-    //   <View style={styles.footer}>
-    //     <Text style={styles.footerText}>You don’t have an account? </Text>
-    //     <TouchableOpacity>
-    //       <Text style={styles.createAccount}>Create Account</Text>
-    //     </TouchableOpacity>
-    //   </View>
-    // </SafeAreaView>
+    </>
   );
 }
 
@@ -123,12 +73,21 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
     paddingHorizontal: 25,
   },
+  content:{
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: "space-between",
+    marginTop: 15,
+    borderBottomWidth:1,
+    paddingHorizontal: 25,
+    paddingBottom: 10,
+    borderBottomColor: '#eaecefff',
+  },
   backButton: {
     marginTop: 10,
     marginBottom: 10,
   },
   title: {
-    alignSelf: 'center',
     fontSize: 20,
     fontWeight: '600',
   },
@@ -183,6 +142,9 @@ const styles = StyleSheet.create({
   forgotText: {
     color: '#00a3c4',
     fontWeight: '600',
+  },
+  content2: {
+    marginTop: 240,
   },
   loginButton: {
     backgroundColor: '#9ca3af',

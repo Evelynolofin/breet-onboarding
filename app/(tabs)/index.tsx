@@ -1,5 +1,6 @@
 import {Image} from 'expo-image';
 import React, { useRef, useEffect } from 'react';
+import { useRouter } from 'expo-router';
 import { 
   View, 
   Text, 
@@ -40,6 +41,7 @@ export default function HomeScreen() {
   const scrollX = useRef(new Animated.Value(0)).current;
   const scrollViewRef = useRef(null);
   const currentIndexRef = useRef(0);
+  const router = useRouter();
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -104,7 +106,7 @@ export default function HomeScreen() {
         <Text style={styles.startText}>Get Started</Text>
       </TouchableOpacity>
 
-      <TouchableOpacity>
+      <TouchableOpacity onPress={() => router.navigate("/(tabs)/login")}>
         <Text style={styles.loginText}>
           I already have an account <Text style={styles.arrow}>››</Text>
         </Text>
@@ -133,7 +135,7 @@ const styles = StyleSheet.create({
   },
   topImage: {
     width: '100%',
-    height: 400, 
+    height: 350, 
   },
   textContainer: {
     alignItems: 'center',

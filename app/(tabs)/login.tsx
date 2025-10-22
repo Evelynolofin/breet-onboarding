@@ -1,7 +1,7 @@
 
 
 import React, { useState } from 'react';
-import { View, Text, TextInput, TouchableOpacity, StyleSheet, SafeAreaView } from 'react-native';
+import { View, Text, TextInput, TouchableOpacity, StyleSheet, SafeAreaView, StatusBar } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 
@@ -11,7 +11,8 @@ export default function LoginScreen() {
 
   return (
     <>
-        <View style={styles.content}>
+      <StatusBar barStyle="light-content" backgroundColor="transparent" translucent/>
+      <View style={styles.content}>
             <TouchableOpacity style={styles.backButton}
             onPress={() => router.navigate('/(tabs)')}>
                 <Ionicons name='chevron-back' size={24} color={"black"}/>
@@ -20,8 +21,9 @@ export default function LoginScreen() {
             <TouchableOpacity>
               <Ionicons name='headset' size={24} color={"black"}/>
             </TouchableOpacity>
-        </View>
-    <View style={styles.container}>
+      </View>
+
+      <View style={styles.container}>
         <View style={styles.headerText}>
             <Text style={styles.welcome}>Welcome back ✌🏽</Text>
             <Text style={styles.subText}>Fill out your information to get started</Text>
@@ -45,7 +47,9 @@ export default function LoginScreen() {
             </TouchableOpacity>
         </View>
 
-        <TouchableOpacity style={styles.forgotPassword}>
+        <TouchableOpacity style={styles.forgotPassword}
+          onPress={() => router.navigate('/(tabs)/forgetPassword')}
+        >
             <Text style={styles.forgotText}>Forgot password?</Text>
         </TouchableOpacity>
 
@@ -57,12 +61,12 @@ export default function LoginScreen() {
 
         <View style={styles.footer}>
           <Text style={styles.footerText}>You don't have an account? </Text>
-              <TouchableOpacity>
+              <TouchableOpacity onPress={() => router.navigate('/(tabs)/country')}>
               <Text style={styles.createAccount}>Create Account</Text>
               </TouchableOpacity>
         </View>
       </View>
-    </View>
+      </View>
     </>
   );
 }
@@ -77,7 +81,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: "space-between",
-    marginTop: 15,
+    marginTop: 40,
     borderBottomWidth:1,
     paddingHorizontal: 25,
     paddingBottom: 10,
@@ -144,7 +148,7 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   content2: {
-    marginTop: 240,
+    marginTop: 220,
   },
   loginButton: {
     backgroundColor: '#9ca3af',
@@ -161,7 +165,7 @@ const styles = StyleSheet.create({
   footer: {
     flexDirection: 'row',
     justifyContent: 'center',
-    marginTop: 25,
+    marginTop: 20,
   },
   footerText: {
     color: '#111827',

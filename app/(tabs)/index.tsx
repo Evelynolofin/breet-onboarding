@@ -57,7 +57,7 @@ export default function HomeScreen() {
         duration: 500,
         useNativeDriver: false,
       }).start();
-    }, 4500);
+    }, 4000);
 
     return () => clearInterval(interval);
   }, []);
@@ -102,7 +102,9 @@ export default function HomeScreen() {
         </Animated.ScrollView>
       </View>
 
-      <TouchableOpacity style={styles.startButton}>
+      <TouchableOpacity style={styles.startButton}
+        onPress={() => router.navigate("/(tabs)/country")}
+      >
         <Text style={styles.startText}>Get Started</Text>
       </TouchableOpacity>
 

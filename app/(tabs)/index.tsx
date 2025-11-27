@@ -10,6 +10,7 @@ import {
   TouchableOpacity, 
   ImageBackground,
   Animated,
+  ScrollView
 } from 'react-native';
 
 const { width } = Dimensions.get('window');
@@ -39,9 +40,10 @@ const data = [
 
 export default function HomeScreen() {
   const scrollX = useRef(new Animated.Value(0)).current;
-  const scrollViewRef = useRef(null);
+  const scrollViewRef = useRef<ScrollView | null>(null);
   const currentIndexRef = useRef(0);
   const router = useRouter();
+
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -50,7 +52,7 @@ export default function HomeScreen() {
       currentIndexRef.current = nextIndex;
 
       if (scrollViewRef.current) {
-        scrollViewRef.current.scrollTo({ x: nextIndex * width, animated: true });
+        scrollViewRef.current?.scrollTo({ x: nextIndex * width, animated: true });
       }
       Animated.timing(scrollX, {
         toValue: nextIndex * width,
